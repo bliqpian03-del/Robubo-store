@@ -1,52 +1,49 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RobuBo - Top Up Robux (Demo)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RobuBo - Top Up Robux Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <b class="logo">Robu<span>Bo</span></b>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#paket">Paket Robux</a>
-    </nav>
-  </header>
-
-  <section id="home" class="hero">
-    <div>
-      <h1>Top Up Robux<br>di <span>RobuBo!</span></h1>
-      <p class="pill">Cepat • Aman • Terpercaya</p>
-      <a class="btn" href="#paket">🛒 Beli Robux Sekarang</a>
-    </div>
-    <img src="maskot.png" alt="Maskot kucing RobuBo">
-  </section>
-
-  <section class="fitur">
-    <div>⚡ Proses Cepat</div>
-    <div>🛡️ Aman</div>
-    <div>🎧 CS Responsif</div>
-    <div>🏷️ Harga Bersahabat</div>
-  </section>
-
-  <h2 id="paket">⭐ Pilih Paket Robux Favoritmu ⭐</h2>
-  <section class="paket">
-    <article><i>🪙</i><h3>80 Robux</h3><p>Paket Pemula</p><button>Beli Sekarang</button></article>
-    <article><i>👑</i><h3>400 Robux</h3><p>Paket Populer</p><button>Beli Sekarang</button></article>
-    <article><i>💰</i><h3>800 Robux</h3><p>Paket Hemat</p><button>Beli Sekarang</button></article>
-  </section>
-
-  <footer>Situs demo. Tidak berafiliasi dengan Roblox Corporation.</footer>
-
-  <script>
-    document.querySelectorAll('button').forEach(function (tombol) {
-      tombol.onclick = function () {
-        alert('Ini hanya demo, belum ada transaksi.');
-      };
-    });
-  </script>
+<header>
+  <a class="logo" href="#home"><img src="maskot.svg" alt="">Robu<span>Bo</span></a>
+  <nav><a href="#home">Home</a><a href="#paket">Paket Robux</a><a href="#panduan">Panduan</a><a href="#faq">FAQ</a></nav>
+</header>
+<section id="home" class="hero">
+  <div>
+    <h1>Top Up Robux<br>di <span>RobuBo!</span></h1>
+    <p class="pill">Cepat • Aman • Terpercaya</p>
+    <a class="btn" href="#paket">🛒 Beli Robux Sekarang</a>
+  </div>
+  <div class="art"><img class="kucing" src="maskot.svg" alt="Maskot kucing RobuBo"><img class="kado" src="kado.svg" alt=""></div>
+</section>
+<section class="fitur">
+  <div>⚡<b>Proses Cepat</b>Pesan lewat WhatsApp</div>
+  <div>🛡️<b>Aman</b>Tanpa minta kata sandi</div>
+  <div>🎧<b>CS Responsif</b>Siap membantu</div>
+  <div>🏷️<b>Harga Bersahabat</b>Paket lengkap</div>
+</section>
+<h2 id="paket">⭐ Pilih Paket Robux Favoritmu ⭐</h2>
+<section class="paket">
+  <article><img src="koin80.svg" alt=""><h3>80 Robux</h3><p>Paket Pemula</p><a class="btn" data-paket="80">Beli Sekarang</a></article>
+  <article><img src="koin400.svg" alt=""><h3>400 Robux</h3><p>Paket Populer 👑</p><a class="btn" data-paket="400">Beli Sekarang</a></article>
+  <article><img src="koin800.svg" alt=""><h3>800 Robux</h3><p>Paket Hemat</p><a class="btn" data-paket="800">Beli Sekarang</a></article>
+</section>
+<section class="info" id="panduan"><h2>Panduan</h2><p>Pilih paket, kirim pesan WhatsApp yang sudah terisi, lalu ikuti konfirmasi harga dan cara bayar dari admin.</p></section>
+<section class="info" id="faq"><h2>FAQ</h2>
+  <details><summary>Apakah perlu kata sandi Roblox?</summary><p>Tidak. Jangan berikan kata sandi kepada siapa pun.</p></details>
+  <details><summary>Apakah ini situs resmi Roblox?</summary><p>Bukan. RobuBo tidak berafiliasi dengan Roblox Corporation.</p></details>
+</section>
+<footer>© RobuBo. Tidak berafiliasi dengan Roblox Corporation.</footer>
+<script>
+// GANTI dengan nomor WhatsApp Anda, awali 62, tanpa + atau spasi
+var NOMOR = '6281234567890';
+document.querySelectorAll('[data-paket]').forEach(function (a) {
+  a.href = 'https://wa.me/' + NOMOR + '?text=' + encodeURIComponent('Halo RobuBo, saya mau pesan paket ' + a.dataset.paket + ' Robux.');
+});
+</script>
 </body>
 </html>
